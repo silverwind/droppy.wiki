@@ -12,7 +12,6 @@ chmod 755 /srv/droppy
 vim /etc/systemd/system/droppy.service
 ```
 ```ini
-# systemd service file for droppy
 [Unit]
 Description=droppy
 After=network.target
