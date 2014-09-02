@@ -1,13 +1,13 @@
-This is an example on how to configure a Debian system to run droppy as its own user and on system startup. Needless to say, all commands require root.
+This is an example configuration on a Debian system. It runs droppy as its own user and on system startup. Needless to say, all commands require root.
 
-Add a user and create its home directory:
+Add a user and create its home directory
 ```bash
 useradd -s /bin/sh -d /srv/droppy droppy
 mkdir -p /srv/droppy
 chown droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
-Create a init script for droppy:
+Create a init script for droppy
 ```bash
 vim /etc/init.d/droppy
 ```
@@ -55,14 +55,13 @@ esac
 
 exit 0
 ```
-Make the script exectuable and set droppy to start at boot:
+Make the script exectuable and set droppy to start at boot
 ```bash
 chmod 755 /etc/init.d/droppy
 update-rc.d droppy defaults
 ```
-Finally, start the server, edit the config, and start back up:
+Finally, edit the config, and start the server
 ```bash
-service droppy start
 droppy config
-service droppy restart
+service droppy start
 ```
