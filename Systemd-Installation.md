@@ -35,7 +35,6 @@ systemctl enable droppy
 ```
 ####Edit the config and start the server
 ```bash
-systemctl start droppy
 su droppy -c droppy config
-systemctl restart droppy
+systemctl start droppy
 ```
