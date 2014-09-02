@@ -62,6 +62,6 @@ update-rc.d droppy defaults
 ```
 ####Edit the config and start the server
 ```bash
-droppy config
+su droppy -c droppy config
 service droppy start
 ```
