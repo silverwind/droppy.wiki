@@ -1,13 +1,13 @@
 This is an example on how to configure a systemd service to run droppy as its own user and on system startup. Needless to say, all commands require root.
 
-####Add a user and its home directory
+####Add a user
 ```bash
 useradd -s /bin/sh -d /srv/droppy droppy
 mkdir -p /srv/droppy
 chown droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
-####Create a service file
+####Create the service file
 ```bash
 vim /etc/systemd/system/droppy.service
 ```
