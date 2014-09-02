@@ -1,4 +1,4 @@
-This is an example on how to configure a Debian-based system to run droppy as its own user and on system startup. Needless to say, all commands require root.
+This is an example on how to configure a Debian system to run droppy as its own user and on system startup. Needless to say, all commands require root.
 
 Add a user and create its home directory:
 ```bash
