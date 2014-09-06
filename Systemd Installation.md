@@ -1,0 +1,43 @@
+This is an example on how to configure a systemd service to run droppy as its own user and on system startup. Needless to say, all commands require root.
+
+####Add a user
+```bash
+useradd -s /bin/sh -d /srv/droppy droppy
+mkdir -p /srv/droppy
+chown droppy:droppy /srv/droppy
+chmod 755 /srv/droppy
+```
+####Create the service file
+```bash
+vim /etc/systemd/system/droppy.service
+```
+```ini
+[Unit]
+Description=droppy
+After=network.target
+
+[Service]
+ExecStart=/bin/env droppy start
+Restart=always
+StandardOutput=syslog
+User=droppy
+Group=droppy
+SyslogIdentifier=droppy
+
+[Install]
+WantedBy=multi-user.target
+```
+####Enable the service
+```bash
+systemctl daemon-reload
+systemctl enable droppy
+```
+#### Let node listen on low ports (optional)
+````bash
+setcap 'cap_net_bind_service=+ep' $(which node)
+````
+####Edit the config and start the server
+```bash
+su droppy -c droppy config
+systemctl start droppy
+```
