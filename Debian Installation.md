@@ -1,0 +1,71 @@
+This is an example configuration on a Debian system. It runs droppy as its own user and on system startup. Needless to say, all commands require root.
+
+####Add the user
+```bash
+useradd -s /bin/sh -d /srv/droppy droppy
+mkdir -p /srv/droppy
+chown droppy:droppy /srv/droppy
+chmod 755 /srv/droppy
+```
+####Create the init script
+```bash
+vim /etc/init.d/droppy
+```
+```bash
+#!/bin/sh
+
+### BEGIN INIT INFO
+# Provides:          droppy
+# Required-Start:    $network $remote_fs $local_fs
+# Required-Stop:     $network $remote_fs $local_fs
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: droppy
+# Description:       droppy
+### END INIT INFO
+
+PROCESS="droppy"
+RUNAS="droppy:droppy"
+CMD="$(which node) $(which droppy) start"
+
+do_start() {
+    start-stop-daemon --start --background -c $RUNAS --name $PROCESS --exec $CMD 
+}
+
+do_stop() {
+    start-stop-daemon --stop --name $PROCESS
+}
+
+case "$1" in
+  start)
+    do_start
+  ;;
+  stop)
+    do_stop
+  ;;
+  restart)
+    do_stop
+    do_start
+  ;;
+  *)
+    echo "Usage: "$1" {start|stop|restart}"
+    exit 1
+  ;;
+esac
+
+exit 0
+```
+####Enable the script
+```bash
+chmod 755 /etc/init.d/droppy
+update-rc.d droppy defaults
+```
+#### Let node listen on low ports (optional)
+````
+setcap 'cap_net_bind_service=+ep' $(which node)
+````
+####Edit the config and start the server
+```bash
+su droppy -c droppy config
+service droppy start
+```
