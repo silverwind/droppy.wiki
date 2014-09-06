@@ -32,7 +32,7 @@ WantedBy=multi-user.target
 systemctl daemon-reload
 systemctl enable droppy
 ```
-#### Let node listen on low ports (optional)
+#### Allow node to listen on ports < 1024 (optional)
 ````bash
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
