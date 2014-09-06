@@ -60,7 +60,7 @@ exit 0
 chmod 755 /etc/init.d/droppy
 update-rc.d droppy defaults
 ```
-#### Let node listen on low ports (optional)
+#### Allow node to listen on ports < 1024 (optional)
 ````bash
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
