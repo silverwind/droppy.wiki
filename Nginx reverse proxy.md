@@ -1,4 +1,4 @@
-You can use the `nginx.conf` template below for a secure, https-only reverse proxy for droppy.
+You can use the `nginx.conf` template below for a secure, https-only nginx reverse proxy for droppy. The aim of this setup is high security, and nginx 1.7 compiled with spdy and ssl.
 
 Replace `USER` with the user to run nginx with, `DOMAIN` with your domain, and `DOMAINCERT`, `DOMAINKEY`, `CABUNDLE`, `DHPARAM` with the absolute paths to these files utilized by TLS.
 
