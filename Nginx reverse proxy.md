@@ -23,7 +23,7 @@ http {
     server {
         listen                    80;
         server_name               DOMAIN;
-        rewrite                   ^ https://$server_name$request_uri? permanent;
+        rewrite                   return 301 https://$host$request_uri;
     }
     server {
         listen                    443 ssl spdy;
