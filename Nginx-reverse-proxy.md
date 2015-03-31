@@ -1,4 +1,4 @@
-You can use the `nginx.conf` template below for a secure, https-only nginx reverse proxy for droppy. The aim of this setup is high security, and nginx 1.7 compiled with SPDY, SSL, and SNI (when running multiple domains).
+You can use the `nginx.conf` template below for a secure, https-only nginx reverse proxy for droppy. The aim of this setup is high security, and nginx 1.7 compiled with SPDY, SSL, and SNI (when running multiple domains). Make sure to use at least nginx 1.6, as previous versions have issues proxying websockets.
 
 Replace `USER` with the user to run nginx with, `DOMAIN` with your domain, and `DOMAINCERT`, `DOMAINKEY`, `CABUNDLE`, `DHPARAM` with the absolute paths to these files utilized by TLS.
 
@@ -16,7 +16,7 @@ http {
     sendfile                      on;
     keepalive_timeout             180;
     client_max_body_size          0;
-    upstream node {
+    upstream droppy {
         server                    127.0.0.1:8989;
     }
     server {
@@ -44,7 +44,7 @@ http {
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Real-Port $remote_port;
             proxy_set_header Host $http_host;
-            proxy_pass http://node/;
+            proxy_pass http://droppy/;
             proxy_redirect off;
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
