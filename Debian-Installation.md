@@ -72,6 +72,6 @@ setcap 'cap_net_bind_service=+ep' $(which node)
 ````
 ####Edit the config and start the server
 ```bash
-su droppy -c "droppy config"
+su droppy -c 'droppy config'
 service droppy start
 ```
