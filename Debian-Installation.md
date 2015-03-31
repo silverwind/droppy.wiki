@@ -1,5 +1,10 @@
 This is an example configuration on a Debian system. It runs droppy as its own user and on system startup. Needless to say, all commands require root.
 
+####Install droppy
+```
+npm install -g droppy
+```
+
 ####Add the user
 ```bash
 useradd -s /bin/sh -d /srv/droppy droppy
@@ -62,10 +67,11 @@ update-rc.d droppy defaults
 ```
 #### Allow node to listen on ports < 1024 (optional)
 ````bash
+apt-get install libcap2-bin
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
 ####Edit the config and start the server
 ```bash
-su droppy -c droppy config
+su droppy -c "droppy config"
 service droppy start
 ```
