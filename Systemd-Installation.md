@@ -17,7 +17,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/bin/env droppy start --home /srv/droppy
+ExecStart=/usr/bin/env droppy start --home /srv/droppy
 Restart=always
 StandardOutput=syslog
 User=droppy
