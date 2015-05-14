@@ -1,4 +1,4 @@
-This is an example on how to configure a systemd service to run droppy as its own user and on system startup. All commands require root. The instance will use `/srv/droppy` as base directory.
+This is an example on how to configure a systemd service to run droppy as its own user and on system startup. All commands require root. The instance will use `/srv/droppy` as base directory. Automatic restarts are handled by Systemd.
 
 ####Add a user
 ```bash
