@@ -17,7 +17,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/bin/env droppy start
+ExecStart=/bin/env droppy start --home /srv/droppy
 Restart=always
 StandardOutput=syslog
 User=droppy
@@ -32,7 +32,7 @@ WantedBy=multi-user.target
 systemctl daemon-reload
 systemctl enable droppy
 ```
-#### Allow node to listen on ports < 1024 (optional)
+#### Allow node to directly listen on ports < 1024 (optional)
 ````bash
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
