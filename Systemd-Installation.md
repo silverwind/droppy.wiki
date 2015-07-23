@@ -18,7 +18,7 @@ After=network.target
 
 [Service]
 ExecStart=/usr/bin/env droppy start --home /srv/droppy
-Environment=NODE_ENV=production
+Environment="NODE_ENV=production"
 Restart=always
 StandardOutput=syslog
 User=droppy
