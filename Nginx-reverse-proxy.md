@@ -2,7 +2,7 @@ You can use the `nginx.conf` template below for a secure, https-only nginx rever
 
 Replace `USER` with the user to run nginx with, `DOMAIN` with your domain, and `DOMAINCERT`, `DOMAINKEY`, `CABUNDLE`, `DHPARAM` with the absolute paths to these files utilized by TLS.
 
-*Note: below nging.conf has an unresolved issue related to big (> 1GiB) file uploads. If you need these, it may be better to run witout an proxy.*
+*Note: below nginx.conf has an unresolved issue related to big (> 1GiB) file uploads. If you need these, it may be better to run witout an proxy.*
 ````nginx
 user                              USER;
 worker_processes                  1;
