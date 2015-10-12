@@ -65,6 +65,9 @@ http {
       proxy_buffer_size 64k;
       proxy_buffers 8 32k;
       proxy_ignore_client_abort on;
+      proxy_connect_timeout 86400;
+      proxy_read_timeout 86400;
+      proxy_send_timeout 86400;
     }
   }
 }
