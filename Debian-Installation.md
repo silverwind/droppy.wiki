@@ -5,9 +5,10 @@ This is an example configuration on a Debian system. It runs droppy as its own u
 npm install -g droppy
 ```
 
-####Add the user
+####Add a user
 ```bash
-useradd -s /bin/sh -d /srv/droppy droppy
+groupadd -r droppy
+useradd -s /bin/sh -d /srv/droppy -g droppy droppy
 mkdir -p /srv/droppy
 chown droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
