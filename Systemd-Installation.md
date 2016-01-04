@@ -2,8 +2,8 @@ This is an example on how to configure a systemd service to run droppy as its ow
 
 ####Add a user
 ```bash
-useradd -s /bin/sh -d /srv/droppy droppy
 groupadd -r droppy
+useradd -s /bin/sh -d /srv/droppy -g droppy droppy
 mkdir -p /srv/droppy
 chown droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
