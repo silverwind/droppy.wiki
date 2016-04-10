@@ -17,7 +17,7 @@ NameVirtualHost *:80
 NameVirtualHost *:443
 <VirtualHost *:443>
     ServerName droppy.example.com
-    ErrorLog /var/log/httpd/droppy-error.log
+    ErrorLog /var/log/httpd/droppy.example.com.log
 
     SSLEngine on
     SSLCertificateFile /etc/letsencrypt/live/droppy.example.com/fullchain.pem
