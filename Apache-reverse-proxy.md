@@ -14,7 +14,7 @@ NameVirtualHost *:80
     Redirect permanent / https://droppy.example.com/
 </VirtualHost>
 
-NameVirtualHost *:80
+NameVirtualHost *:443
 <VirtualHost *:443>
     ServerName droppy.example.com
     ErrorLog /var/log/httpd/droppy-error.log
