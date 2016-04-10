@@ -26,9 +26,9 @@ NameVirtualHost *:80
     RewriteEngine On
     RewriteCond %{REQUEST_URI}  ^/                     [NC]
     RewriteCond %{QUERY_STRING} socket                 [NC]
-    RewriteRule /(.*)           ws://127.0.0.1:9898/$1 [P,L]
+    RewriteRule /(.*)           ws://127.0.0.1:8989/$1 [P,L]
 
-    ProxyPass         / http://127.0.0.1:9898/
-    ProxyPassReverse  / http://127.0.0.1:9898/
+    ProxyPass         / http://127.0.0.1:8989/
+    ProxyPassReverse  / http://127.0.0.1:8989/
 </VirtualHost>
 ```
