@@ -24,11 +24,11 @@ NameVirtualHost *:443
     SSLCertificateKeyFile /etc/letsencrypt/live/droppy.example.com/privkey.pem
 
     RewriteEngine On
-    RewriteCond %{REQUEST_URI}  ^/                     [NC]
-    RewriteCond %{QUERY_STRING} socket                 [NC]
-    RewriteRule /(.*)           ws://127.0.0.1:8989/$1 [P,L]
+    RewriteCond %{REQUEST_URI} ^/ [NC]
+    RewriteCond %{QUERY_STRING} socket [NC]
+    RewriteRule /(.*) ws://127.0.0.1:8989/$1 [P,L]
 
-    ProxyPass         / http://127.0.0.1:8989/
-    ProxyPassReverse  / http://127.0.0.1:8989/
+    ProxyPass / http://127.0.0.1:8989/
+    ProxyPassReverse / http://127.0.0.1:8989/
 </VirtualHost>
 ```
