@@ -4,8 +4,9 @@ This is an example on how to configure a systemd service to run droppy as its ow
 ```bash
 groupadd -r droppy
 useradd -s /bin/sh -d /srv/droppy -g droppy droppy
-mkdir -p /srv/droppy
-chown droppy:droppy /srv/droppy
+mkdir -p /srv/droppy/config
+mkdir -p /srv/droppy/files
+chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
 ####Create the service file
@@ -18,7 +19,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/env droppy start --home /srv/droppy
+ExecStart=/usr/bin/env droppy start --configdir /srv/droppy/config --filesdir /srv/droppy/files
 Environment="NODE_ENV=production"
 Restart=always
 StandardOutput=syslog
