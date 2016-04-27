@@ -9,8 +9,9 @@ npm install -g droppy
 ```bash
 groupadd -r droppy
 useradd -s /bin/sh -d /srv/droppy -g droppy droppy
-mkdir -p /srv/droppy
-chown droppy:droppy /srv/droppy
+mkdir -p /srv/droppy/config
+mkdir -p /srv/droppy/files
+chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
 ####Create the init script
@@ -32,7 +33,7 @@ vim /etc/init.d/droppy
 
 PROCESS="droppy"
 RUNAS="droppy:droppy"
-CMD="$(which node) $(which droppy) start"
+CMD="$(which node) $(which droppy) start --configdir /srv/droppy/config --filesdir /srv/droppy/files"
 
 do_start() {
     start-stop-daemon --start --background -c $RUNAS --name $PROCESS --exec $CMD 
