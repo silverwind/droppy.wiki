@@ -1,4 +1,4 @@
-This is an example configuration on a Debian system. It runs droppy as its own user and on system startup. Needless to say, all commands require root.
+This is an example configuration on a Debian system. It runs droppy as its own user and on system startup.
 
 ####Install droppy
 ```
