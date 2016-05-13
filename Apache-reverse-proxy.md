@@ -1,9 +1,9 @@
 Below is an example virtual host configuration for an Apache 2.4 reverse proxy for droppy. Make sure that the following modules are loaded:
 
-- `mod_ssl`
 - `mod_rewrite`
 - `mod_proxy`
 - `mod_proxy_wstunnel`
+- `mod_ssl` (if using HTTPS)
 
 Additional tuning like in the [nginx configuration](https://github.com/silverwind/droppy/wiki/Nginx-reverse-proxy) might be necessary to make long-running uploads work correctly.
 
