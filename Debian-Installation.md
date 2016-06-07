@@ -33,7 +33,7 @@ vim /etc/init.d/droppy
 
 PROCESS="droppy"
 RUNAS="droppy:droppy"
-CMD="$(which node) $(which droppy) start --configdir /srv/droppy/config --filesdir /srv/droppy/files"
+CMD="$(which node) $(which droppy) start -- --configdir /srv/droppy/config --filesdir /srv/droppy/files"
 
 do_start() {
     start-stop-daemon --start --background -c $RUNAS --name $PROCESS --exec $CMD 
