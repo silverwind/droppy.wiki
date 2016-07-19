@@ -16,7 +16,7 @@ chmod 755 /srv/droppy
 ```
 ####Create the service file
 ```bash
-vim /etc/systemd/system/droppy.service
+$EDITOR /etc/systemd/system/droppy.service
 ```
 ```ini
 [Unit]
