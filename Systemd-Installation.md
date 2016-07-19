@@ -19,7 +19,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/env droppy start --configdir /srv/droppy/config --filesdir /srv/droppy/files
+ExecStart=/usr/bin/env droppy start -c /srv/droppy/config -f /srv/droppy/files
 Environment="NODE_ENV=production"
 Restart=always
 StandardOutput=syslog
