@@ -1,4 +1,4 @@
-This is an example configuration on a Debian system. It runs droppy as its own user and on system startup. All commands shall be run as root.
+This is an example configuration on a Debian system. It runs droppy through its own user and on system startup. All commands shall be run as root.
 
 ####Install droppy
 ```
@@ -16,7 +16,7 @@ chmod 755 /srv/droppy
 ```
 ####Create the init script
 ```bash
-vim /etc/init.d/droppy
+$EDITOR /etc/init.d/droppy
 ```
 ```bash
 #!/bin/sh
