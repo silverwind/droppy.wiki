@@ -1,4 +1,9 @@
-This is an example on how to configure a systemd service to run droppy as its own user and on system startup.
+This is an example on how to configure a systemd service to run droppy as its own user and on system startup. All commands shall be run as root.
+
+#### Install droppy
+````bash
+npm install -g droppy
+````
 
 ####Add a user
 ```bash
