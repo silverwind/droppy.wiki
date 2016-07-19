@@ -1,4 +1,4 @@
-This is an example on how to configure a [Systemd service](https://www.freedesktop.org/software/systemd/man/systemd.service.html) to run droppy as its own user and on system startup. All commands shall be run as root.
+This is an example on how to configure a [Systemd service](https://www.freedesktop.org/software/systemd/man/systemd.service.html) to run droppy through its own user and on system startup. All commands shall be run as root.
 
 #### Install droppy
 ````bash
