@@ -8,7 +8,7 @@ npm install -g droppy
 ####Add a user
 ```bash
 groupadd -r droppy
-useradd -s /bin/sh -d /srv/droppy -g droppy droppy
+useradd -r -s /bin/false -d /srv/droppy -g droppy droppy
 mkdir -p /srv/droppy/config
 mkdir -p /srv/droppy/files
 chown -R droppy:droppy /srv/droppy
