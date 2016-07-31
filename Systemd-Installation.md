@@ -9,8 +9,7 @@ npm install -g droppy
 ```bash
 groupadd -r droppy
 useradd -r -s /bin/false -d /srv/droppy -g droppy droppy
-mkdir -p /srv/droppy/config
-mkdir -p /srv/droppy/files
+mkdir -p /srv/droppy/config /srv/droppy/files
 chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
