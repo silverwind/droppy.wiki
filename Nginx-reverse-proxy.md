@@ -21,7 +21,7 @@ http {
   }
 
   server {
-    listen 443 ssl;
+    listen 443 ssl http2;
     server_name droppy.example.com;
     access_log /var/log/nginx/droppy.example.com.log;
     ssl_certificate /etc/letsencrypt/live/droppy.example.com/fullchain.pem;
