@@ -26,7 +26,6 @@ After=network.target
 ExecStart=/usr/bin/env droppy start -c /srv/droppy/config -f /srv/droppy/files
 Environment="NODE_ENV=production"
 Restart=always
-StandardOutput=syslog
 User=droppy
 Group=droppy
 SyslogIdentifier=droppy
