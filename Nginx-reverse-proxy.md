@@ -42,8 +42,6 @@ http {
       proxy_buffering off;
       proxy_redirect off;
       proxy_request_buffering off;
-      proxy_buffer_size 64k;
-      proxy_buffers 8 32k;
       proxy_ignore_client_abort on;
       proxy_connect_timeout 7200;
       proxy_read_timeout 7200;
