@@ -28,7 +28,7 @@ NameVirtualHost *:443
     RewriteCond %{REQUEST_URI} ^/!/socket [NC]
     RewriteRule /(.*) ws://127.0.0.1:8989/$1 [P,L]
 
-    RequestHeader set X-Forwarded-Proto "https"</strong>
+    RequestHeader set X-Forwarded-Proto "https"
     ProxyPreserveHost On
 
     ProxyPass / http://127.0.0.1:8989/
