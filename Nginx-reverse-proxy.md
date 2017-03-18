@@ -1,4 +1,4 @@
-You can use below `nginx.conf` template for a https-only nginx reverse proxy for droppy. nginx 1.8.0 or greater is recommended.
+You can use below `nginx.conf` template for a https-only nginx reverse proxy for droppy. nginx 1.10.0 or greater is recommended.
 
 ````nginx
 http {
