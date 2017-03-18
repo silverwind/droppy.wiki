@@ -1,12 +1,12 @@
 This is an example configuration on a Debian system. It runs droppy through its own user and on system startup. All commands shall be run as root. `/srv/droppy` will be used to store data and configuration in this example.
 
 #### Install droppy
-```
+```sh
 npm install -g droppy
 ```
 
 #### Add a user
-```bash
+```sh
 groupadd -r droppy
 useradd -r -s /bin/false -d /srv/droppy -g droppy droppy
 mkdir -p /srv/droppy/config /srv/droppy/files
@@ -14,10 +14,10 @@ chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
 #### Create the init script
-```bash
+```sh
 $EDITOR /etc/init.d/droppy
 ```
-```bash
+```sh
 #!/bin/sh
 
 ### BEGIN INIT INFO
@@ -62,17 +62,17 @@ esac
 exit 0
 ```
 #### Enable the script
-```bash
+```sh
 chmod 755 /etc/init.d/droppy
 update-rc.d droppy defaults
 ```
 #### Allow node to listen on ports < 1024 (optional)
-````bash
+````sh
 apt-get install libcap2-bin
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
 #### Edit the config and start the server
-```bash
+```sh
 su droppy -c 'droppy config'
 service droppy start
 ```
