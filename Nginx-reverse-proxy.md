@@ -8,6 +8,7 @@ http {
   client_max_body_size 0;
   sendfile on;
   tcp_nodelay on;
+  gzip off;
 
   upstream droppy {
     server 127.0.0.1:8989;
