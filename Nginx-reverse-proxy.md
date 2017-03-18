@@ -17,12 +17,14 @@ http {
 
   server {
     listen 80;
+    listen [::]:80;
     server_name droppy.example.com;
-    rewrite return 301 https://$host$request_uri;
+    return 301 https://$host$request_uri;
   }
 
   server {
     listen 443 ssl http2;
+    listen [::]:443 ssl http2;
 
     server_name droppy.example.com;
     access_log /var/log/nginx/droppy.example.com.log;
