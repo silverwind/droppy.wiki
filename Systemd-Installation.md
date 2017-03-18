@@ -5,7 +5,7 @@ This is an example on how to configure a [Systemd service](https://www.freedeskt
 npm install -g droppy
 ````
 
-####Add a user
+#### Add user and group
 ```bash
 groupadd -r droppy
 useradd -r -s /bin/false -d /srv/droppy -g droppy droppy
@@ -13,7 +13,7 @@ mkdir -p /srv/droppy/config /srv/droppy/files
 chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
-####Create the service file
+#### Create the service file
 ```bash
 $EDITOR /etc/systemd/system/droppy.service
 ```
@@ -34,7 +34,7 @@ SyslogIdentifier=droppy
 [Install]
 WantedBy=multi-user.target
 ```
-####Enable the service
+#### Enable the service
 ```bash
 systemctl daemon-reload
 systemctl enable droppy
@@ -43,7 +43,7 @@ systemctl enable droppy
 ````bash
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
-####Edit the config and start the server
+#### Edit the config and start the server
 ```bash
 su droppy -c 'droppy --home /srv/droppy config'
 systemctl start droppy
