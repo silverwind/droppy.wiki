@@ -18,6 +18,7 @@ http {
   server {
     listen 80;
     listen [::]:80;
+
     server_name droppy.example.com;
     return 301 https://$host$request_uri;
   }
