@@ -1,4 +1,4 @@
-This is an example configuration on a Debian system. It runs droppy through its own user and on system startup. All commands shall be run as root.
+This is an example configuration on a Debian system. It runs droppy through its own user and on system startup. All commands shall be run as root. `/srv/droppy` will be used to store data and configuration in this example.
 
 #### Install droppy
 ```
