@@ -7,6 +7,8 @@ Below is an example virtual host configuration for an Apache 2.4 reverse proxy f
 - `mod_rewrite`
 - `mod_ssl`
 
+You should also investigate [TLS hardening](https://mozilla.github.io/server-side-tls/ssl-config-generator/).
+
 ## Virtual Host Configuration
 
 ```apache
