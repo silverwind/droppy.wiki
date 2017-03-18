@@ -1,11 +1,11 @@
 This is an example configuration on a Debian system. It runs droppy through its own user and on system startup. All commands shall be run as root.
 
-####Install droppy
+#### Install droppy
 ```
 npm install -g droppy
 ```
 
-####Add a user
+#### Add a user
 ```bash
 groupadd -r droppy
 useradd -r -s /bin/false -d /srv/droppy -g droppy droppy
@@ -13,7 +13,7 @@ mkdir -p /srv/droppy/config /srv/droppy/files
 chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
-####Create the init script
+#### Create the init script
 ```bash
 $EDITOR /etc/init.d/droppy
 ```
@@ -61,7 +61,7 @@ esac
 
 exit 0
 ```
-####Enable the script
+#### Enable the script
 ```bash
 chmod 755 /etc/init.d/droppy
 update-rc.d droppy defaults
@@ -71,7 +71,7 @@ update-rc.d droppy defaults
 apt-get install libcap2-bin
 setcap 'cap_net_bind_service=+ep' $(which node)
 ````
-####Edit the config and start the server
+#### Edit the config and start the server
 ```bash
 su droppy -c 'droppy config'
 service droppy start
