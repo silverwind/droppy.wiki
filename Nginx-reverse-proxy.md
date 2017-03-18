@@ -39,6 +39,7 @@ http {
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Real-Port $remote_port;
       proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_pass_header Date;
       proxy_http_version 1.1;
       proxy_cache off;
       proxy_buffering off;
