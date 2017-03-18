@@ -67,10 +67,10 @@ chmod 755 /etc/init.d/droppy
 update-rc.d droppy defaults
 ```
 #### Allow node to listen on ports < 1024 (optional)
-````sh
+```sh
 apt-get install libcap2-bin
 setcap 'cap_net_bind_service=+ep' $(which node)
-````
+```
 #### Edit the config and start the server
 ```sh
 su droppy -c 'droppy config'
