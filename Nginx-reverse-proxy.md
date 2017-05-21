@@ -2,13 +2,9 @@ You can use below `nginx.conf` template for a https-only nginx reverse proxy for
 
 ````nginx
 http {
-  include mime.types;
-  default_type application/octet-stream;
-  keepalive_timeout 180;
   client_max_body_size 0;
-  sendfile on;
+  tcp_nopush on;
   tcp_nodelay on;
-  gzip off;
 
   upstream droppy {
     server 127.0.0.1:8989;
