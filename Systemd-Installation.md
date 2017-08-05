@@ -23,7 +23,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/usr/bin/env droppy start -c /srv/droppy/config -f /srv/droppy/files
+ExecStart=/srv/droppy/droppy.js start -c /srv/droppy/config -f /srv/droppy/files
 WorkingDirectory=/srv/droppy
 Environment="NODE_ENV=production"
 Restart=always
