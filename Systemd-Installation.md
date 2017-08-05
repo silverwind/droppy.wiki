@@ -31,6 +31,7 @@ User=droppy
 Group=droppy
 SyslogIdentifier=droppy
 StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
