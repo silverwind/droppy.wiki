@@ -30,6 +30,7 @@ Restart=always
 User=droppy
 Group=droppy
 SyslogIdentifier=droppy
+StandardOutput=journal
 
 [Install]
 WantedBy=multi-user.target
