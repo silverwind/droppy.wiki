@@ -23,7 +23,7 @@ Description=droppy
 After=network.target
 
 [Service]
-ExecStart=/srv/droppy/droppy.js start -c /srv/droppy/config -f /srv/droppy/files
+ExecStart=/usr/bin/droppy start -c /srv/droppy/config -f /srv/droppy/files
 WorkingDirectory=/srv/droppy
 Environment="NODE_ENV=production"
 Restart=always
@@ -36,6 +36,9 @@ StandardError=journal
 [Install]
 WantedBy=multi-user.target
 ```
+
+Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When in doubt, run `which droppy` and use that path.
+
 #### Enable the service
 ```sh
 systemctl daemon-reload
