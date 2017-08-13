@@ -48,7 +48,7 @@ This is optional and only required when directly listening on a port < 1024 as n
 setcap 'cap_net_bind_service=+ep' $(which node)
 ```
 
-#### Edit the config, enable the unit and start the server
+#### Edit the config, enable the service and start the server
 ```sh
 su droppy -c 'droppy --home /srv/droppy config'
 systemctl daemon-reload
