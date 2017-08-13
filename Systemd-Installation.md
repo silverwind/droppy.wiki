@@ -13,6 +13,7 @@ mkdir -p /srv/droppy/config /srv/droppy/files
 chown -R droppy:droppy /srv/droppy
 chmod 755 /srv/droppy
 ```
+
 #### Create the service file
 ```sh
 $EDITOR /etc/systemd/system/droppy.service
@@ -39,10 +40,14 @@ WantedBy=multi-user.target
 
 Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When in doubt, run `which droppy` and use that path.
 
-#### Allow node to listen on ports < 1024 as regular user (optional, only required when listening on a port < 1024)
+#### Allow node to listen on priviledged as regular user
+
+This is optional and only required when directly listening on a port < 1024 as non-root.
+
 ```sh
 setcap 'cap_net_bind_service=+ep' $(which node)
 ```
+
 #### Edit the config, enable the unit and start the server
 ```sh
 su droppy -c 'droppy --home /srv/droppy config'
