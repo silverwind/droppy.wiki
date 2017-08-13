@@ -44,7 +44,7 @@ Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When i
 systemctl daemon-reload
 systemctl enable droppy
 ```
-#### Allow node to directly listen on ports < 1024 (optional)
+#### Allow node to listen on ports < 1024 as regular user (optional, only required when listening on a port < 1024)
 ```sh
 setcap 'cap_net_bind_service=+ep' $(which node)
 ```
