@@ -40,7 +40,7 @@ WantedBy=multi-user.target
 
 Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When in doubt, run `which droppy` and use that path.
 
-#### Allow node to listen on priviledged as regular user
+#### Allow node to listen on priviledged ports as regular user
 
 This is optional and only required when directly listening on a port < 1024 as non-root.
 
