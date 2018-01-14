@@ -8,7 +8,7 @@ http {
 
   upstream droppy {
     server 127.0.0.1:8989;
-    keepalive 32;
+    keepalive 64;
   }
 
   server {
