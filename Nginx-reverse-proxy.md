@@ -1,4 +1,4 @@
-You can use below `nginx.conf` template for a https-only nginx reverse proxy for droppy. nginx 1.10.0 or greater is recommended. You should also investigate [TLS hardening](https://mozilla.github.io/server-side-tls/ssl-config-generator/).
+You can use below `nginx.conf` template for a https-only nginx reverse proxy for droppy. nginx 1.10.0 or greater is recommended.
 
 ````nginx
 http {
