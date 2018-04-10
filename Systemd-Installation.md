@@ -27,6 +27,7 @@ After=network.target
 ExecStart=/usr/bin/droppy start -c /srv/droppy/config -f /srv/droppy/files
 WorkingDirectory=/srv/droppy
 Environment="NODE_ENV=production"
+AmbientCapabilities=CAP_NET_BIND_SERVICE
 Restart=always
 User=droppy
 Group=droppy
@@ -39,14 +40,6 @@ WantedBy=multi-user.target
 ```
 
 Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When in doubt, run `which droppy` and use that path.
-
-#### Allow node to listen on priviledged ports as regular user
-
-This is optional and only required when directly listening on a port < 1024 as non-root.
-
-```sh
-setcap 'cap_net_bind_service=+ep' $(which node)
-```
 
 #### Edit the config, enable the service and start the server
 ```sh
