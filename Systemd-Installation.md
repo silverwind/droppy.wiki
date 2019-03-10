@@ -16,7 +16,7 @@ chmod 755 /srv/droppy
 
 #### Create the service file
 ```sh
-$EDITOR /etc/systemd/system/droppy.service
+$EDITOR /lib/systemd/system/droppy.service
 ```
 ```ini
 [Unit]
@@ -44,7 +44,6 @@ Note that `/usr/bin/droppy` might differ, depending on how npm is set up. When i
 #### Edit the config, enable the service and start the server
 ```sh
 su droppy -c 'droppy --home /srv/droppy config'
-systemctl daemon-reload
 systemctl enable droppy
 systemctl start droppy
 ```
