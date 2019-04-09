@@ -2,13 +2,11 @@ You can use below `nginx.conf` template for a https-only nginx reverse proxy for
 
 ````nginx
 http {
-  client_max_body_size 0;
   tcp_nopush on;
   tcp_nodelay on;
 
   upstream droppy {
     server 127.0.0.1:8989;
-    keepalive 64;
   }
 
   server {
@@ -48,6 +46,7 @@ http {
       proxy_connect_timeout 7200;
       proxy_read_timeout 7200;
       proxy_send_timeout 7200;
+      client_max_body_size 0;
     }
   }
 }
